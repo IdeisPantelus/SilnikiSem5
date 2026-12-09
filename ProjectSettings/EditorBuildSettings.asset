@@ -14,5 +14,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level2.unity
     guid: 008fe6f0112f3e944aabee476d738f0b
+  - enabled: 1
+    path: Assets/Scenes/2.Sewers.unity
+    guid: ee871f104a4c5fd46ab8bf183ffe7f79
+  - enabled: 1
+    path: Assets/Scenes/2.Elevator.unity
+    guid: 69cd926195e49fb408322e15fa1b4858
+  - enabled: 0
+    path: Assets/Scenes/2.Temp.unity
+    guid: 97e26df83c01eae44be9911faeb61217
+  - enabled: 1
+    path: Assets/Scenes/2.Carier.unity
+    guid: f8a05fb279a20834697c9cd1fd936914
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
