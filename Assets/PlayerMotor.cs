@@ -15,15 +15,18 @@ public class PlayerMotor : MonoBehaviour
     public int maxJump = 1;
     private int _currentJump;
     public float maxSpeedX = 10;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private PlayerGoo _goo;
+    void Start() // Start is called once before the first execution of Update after the MonoBehaviour is created
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
         DontDestroyOnLoad(gameObject);
+        _goo = GetComponent<PlayerGoo>();
     }
 
     private void FixedUpdate()
     {
+        if (_goo != null && _goo.IsStuck) return;   // Przyklejonym graczem steruje PlayerGoo
+
         MovePlayer();
         LimitMaxSpeed();
     }
@@ -71,6 +74,8 @@ public class PlayerMotor : MonoBehaviour
 
     void OnJump()
     {
+        if (_goo != null && _goo.BlocksJump) return; // Na Goo Blocku nie można skoczyć ani odskoczyć
+
         if (_currentJump < maxJump)
         {
             _rigidbody2D.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
